@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curse of the Infinite Gold</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Raleway:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Even absence has value in the eyes of the gods... -->
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <div class="container">
+        <header>
+            <h1 class="title glow">Tomb of Pharaoh Khafra</h1>
+            <p class="subtitle">Only those worthy may possess the Golden Ankh of Eternity.</p>
+        </header>
+
+        <div class="merchant-area glass-panel">
+            <div class="merchant-dialogue">
+                <p id="merchant-text">“Welcome, traveler. To purchase an artifact, present your tribute.”</p>
+                <div class="balance-display glow-text">
+                    Gold Tribute: <span id="balance">10</span> 🪙
+                </div>
+            </div>
+            
+            <div class="offering-table">
+                <h2>Offering Table</h2>
+                <div class="items-grid">
+                    <!-- Item 1 -->
+                    <div class="item-card" data-id="clay_token" data-price="1">
+                        <div class="item-icon">🏺</div>
+                        <div class="item-info">
+                            <h3>Clay Token</h3>
+                            <p class="price">1 Gold</p>
+                        </div>
+                        <div class="purchase-controls">
+                            <input type="number" class="qty-input" value="1" id="qty-clay_token">
+                            <button class="buy-btn" onclick="buyItem('clay_token')">Offer Tribute</button>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="item-card" data-id="desert_charm" data-price="5">
+                        <div class="item-icon">🐪</div>
+                        <div class="item-info">
+                            <h3>Desert Charm</h3>
+                            <p class="price">5 Gold</p>
+                        </div>
+                        <div class="purchase-controls">
+                            <input type="number" class="qty-input" value="1" id="qty-desert_charm">
+                            <button class="buy-btn" onclick="buyItem('desert_charm')">Offer Tribute</button>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="item-card premium-card" data-id="golden_ankh" data-price="1000">
+                        <div class="item-icon pulse">👑</div>
+                        <div class="item-info">
+                            <h3 class="gold-text">Golden Ankh</h3>
+                            <p class="price gold-text">1000 Gold</p>
+                        </div>
+                        <div class="purchase-controls">
+                            <input type="number" class="qty-input" value="1" id="qty-golden_ankh">
+                            <button class="buy-btn gold-btn" onclick="buyItem('golden_ankh')">Offer Tribute</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Animation Container -->
+            <div id="scroll-container" class="hidden">
+                <div class="scroll-paper">
+                    <p class="ancient-text">Calculating the Gods' Due...</p>
+                    <p class="ancient-equation">Total Tribute = Price × Quantity</p>
+                    <p id="scroll-result"></p>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="flag-container" class="hidden glass-panel glow">
+            <h2>The Gods Have Spoken</h2>
+            <p id="flag-text"></p>
+        </div>
+
+        <button class="reset-btn" onclick="resetGame()">Reset Tribute</button>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden">
+        <div id="toast-message"></div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
